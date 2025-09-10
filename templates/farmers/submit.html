@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+{% block title %}Submit Price - Farmer{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-2xl shadow">
+  <h1 class="text-xl font-semibold mb-4">Submit Product Price</h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <div>
+      <label class="block text-sm mb-1">Category</label>
+      {{ form.category }}
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Sub-category</label>
+      {{ form.subcategory }}
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm mb-1">Price per unit (₹)</label>
+        {{ form.price_per_unit }}
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Quantity available</label>
+        {{ form.quantity_available }}
+      </div>
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Location / Region</label>
+      {{ form.location }}
+    </div>
+    <button class="px-4 py-2 bg-green-600 text-white rounded">Submit</button>
+    <a href="/farmers/my/" class="ml-2 text-blue-700">My submissions</a>
+  </form>
+</div>
+{% endblock %}

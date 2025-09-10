@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Home - Kannammal Agro{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 mt-8">
+  <div class="grid md:grid-cols-2 gap-6">
+    <!-- Welcome Card -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-xl font-bold text-gray-800 mb-3">Welcome 👋</h2>
+      <p class="text-gray-600 leading-relaxed">
+        price submission and approvals for fresh 
+        <span class="font-semibold text-green-700">Fruits</span> & 
+        <span class="font-semibold text-orange-600">Vegetables</span>.
+      </p>
+    </div>
+
+    <!-- Quick Links Card -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-xl font-bold text-gray-800 mb-3">Quick Links</h2>
+      <ul class="space-y-2">
+        {% if user.is_authenticated %}
+          {% if user.role == 'FARMER' %}
+            <li>
+              <a href="/farmers/submit/" class="text-blue-600 hover:underline">
+                ➕ Submit Price
+              </a>
+            </li>
+            <li>
+              <a href="/farmers/my/" class="text-blue-600 hover:underline">
+                📑 My Submissions
+              </a>
+            </li>
+          {% elif user.role == 'BUYER_HEAD' %}
+            <li>
+              <a href="/buyers/head/dashboard/" class="text-blue-600 hover:underline">
+                ✅ Approvals
+              </a>
+            </li>
+          {% elif user.role == 'BUYER' %}
+            <li>
+              <a href="/buyers/dashboard/" class="text-blue-600 hover:underline">
+                💹 Approved Prices
+              </a>
+            </li>
+          {% elif user.role == 'MANAGER' %}
+            <li>
+              <a href="/buyers/head/dashboard/" class="text-blue-600 hover:underline">
+                ✅ Approvals
+              </a>
+            </li>
+            <li><a href="/buyers/dashboard/" class="text-blue-600 hover:underline">
+                💹 Approved Prices
+              </a>
+            </li>
+            <li><a href="/managers/reports/" class="text-blue-600 hover:underline">
+                📊 Reports
+              </a>
+            </li>
+          {% elif user.role == 'ADMIN' %}
+            <li>
+              <a href="/buyers/head/dashboard/" class="text-blue-600 hover:underline">
+                ✅ Approvals
+              </a>
+            </li>
+            <li><a href="/buyers/dashboard/" class="text-blue-600 hover:underline">
+                💹 Approved Prices
+              </a>
+            </li>
+            <li><a href="/managers/reports/" class="text-blue-600 hover:underline">
+                📊 Reports
+              </a>
+            </li>
+            <li><a href="/admin/" class="text-blue-600 hover:underline">
+                ⚙️ Admin Panel
+              </a>
+            </li>
+          {% endif %}
+        {% else %}
+          <li>
+            <a href="/accounts/login/" class="text-blue-600 hover:underline">
+              🔑 Login
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

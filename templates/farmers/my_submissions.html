@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+{% block title %}My Submissions - Farmer{% endblock %}
+{% block content %}
+<div class="bg-white rounded-2xl shadow p-6">
+  <h1 class="text-xl font-semibold mb-4">My Submissions</h1>
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="text-left border-b">
+        <th class="p-2">When</th>
+        <th class="p-2">Category</th>
+        <th class="p-2">Subcategory</th>
+        <th class="p-2">Price</th>
+        <th class="p-2">Qty</th>
+        <th class="p-2">Location</th>
+        <th class="p-2">Approved?</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in submissions %}
+      <tr class="border-b">
+        <td class="p-2">{{ s.created_at|date:"Y-m-d H:i" }}</td>
+        <td class="p-2">{{ s.get_category_display }}</td>
+        <td class="p-2">{{ s.subcategory.name }}</td>
+        <td class="p-2">₹ {{ s.price_per_unit }}</td>
+        <td class="p-2">{{ s.quantity_available }}</td>
+        <td class="p-2">{{ s.location }}</td>
+        <td class="p-2">
+          {% if s.approval and s.approval.is_active %}
+            <span class="text-green-700 font-medium">Approved</span>
+          {% else %}
+            <span class="text-gray-500">-</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td class="p-2 text-gray-500" colspan="7">No submissions yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
